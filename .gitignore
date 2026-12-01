@@ -1,0 +1,3 @@
+# claves privadas (se generan en local con openssl / ssh-keygen)
+*.key
+ssh_host_*_key

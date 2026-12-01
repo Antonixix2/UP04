@@ -1,0 +1,52 @@
+services:
+  ftp:
+    image: proftpd-ftp
+    container_name: proftpd-ftp
+    ports:
+      - "2121:21"
+      - "21000-21010:21000-21010"
+    volumes:
+      - ./conf/ftp:/etc/proftpd
+      - ./data:/home/ftpuser
+    networks:
+      - mynet
+
+  ftps:
+    image: proftpd-ftps
+    container_name: proftpd-ftps
+    ports:
+      - "2122:21"
+      - "21100-21110:21100-21110"
+      # la imagen trae expuestos los 21000-21010 del docker run,
+      # los mando a otros puertos para que no choquen con el ftp
+      - "31000-31010:21000-21010"
+    volumes:
+      - ./conf/ftps:/etc/proftpd
+      - ./data:/home/ftpuser
+    networks:
+      - mynet
+
+  sftp:
+    image: proftpd-sftp
+    container_name: proftpd-sftp
+    ports:
+      - "2222:22"
+    volumes:
+      - ./conf/sftp:/etc/proftpd
+      - ./data:/home/ftpuser
+    networks:
+      - mynet
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx:/etc/nginx/conf.d
+      - ./data:/usr/share/nginx/html
+    networks:
+      - mynet
+
+networks:
+  mynet:
